@@ -35,7 +35,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release:   11
+Release:   12
 License:   BSD-like
 Group:     Development/Numerical-Libraries
 URL:       https://github.com/kokkos/kokkos
@@ -172,6 +172,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Thu Nov 19 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 12: file system fix
 * Thu Nov 12 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 11: 5.3.0
 * Thu Aug 20 2026 eijkhout <eijkhout@tacc.utexas.edu>

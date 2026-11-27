@@ -269,5 +269,5 @@ rm -rf $RPM_BUILD_ROOT
 %changelog
 #---------------------------------------
 #
-* Thu Now 26 2026 eijkhout <eijkhout@tacc.utexas.edu>
+* Thu Nov 26 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 1: initial release

@@ -155,11 +155,11 @@ export PYTHONPATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration:${
 
 pushd ${VICTOR}/makefiles/%{pkg_base_name}
 
-if [ "${SYSTEM}" != "vista" ] ; then
-    systemmodules="python"
+if [ "${TACC_SYSTEM}" != "vista" ] ; then
+    systemmodules="SYSTEMMODULES=python"
 fi
 
-COMPILER=gcc \
+eval COMPILER=gcc \
 ${systemmodules} \
 HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
     PACKAGEVERSION=%{pkg_version} \

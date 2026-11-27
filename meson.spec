@@ -153,6 +153,7 @@ export PYTHONPATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration:${
 pushd ${VICTOR}/makefiles/%{pkg_base_name}
 
 SYSTEMMODULES=python \
+COMPILER=gcc \
 HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
     PACKAGEVERSION=%{pkg_version} \
     PACKAGEROOT=/tmp \

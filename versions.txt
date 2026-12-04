@@ -140,9 +140,10 @@ meson 1.12.1 1
 
 # install.sh -m -p mfem mfem-cpu
 # install.sh -m -p mfem mfem-gpu
-mfem 4.8 5
-mfem-cpu 4.8 5
-mfem-gpu 4.8 5
+mfem 4.10 6
+mfem-cpu 4.10 6
+mfem-gpu 4.10 6
+
 mpfr 4.2.2 5
 mpl 0.3.0 5
 

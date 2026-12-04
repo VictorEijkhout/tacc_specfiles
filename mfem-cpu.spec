@@ -6,7 +6,7 @@ Summary: Mfem install
 
 # Create some macros (spec file variables)
 %define major_version 4
-%define minor_version 8
+%define minor_version 10
 # define micro_version 1
 
 %define pkg_version %{major_version}.%{minor_version}
@@ -32,7 +32,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 5
+Release: 6
 License: GPL
 Vendor: https://github.com/ornladios/MFEM
 Group: Development/Numerical-Libraries
@@ -130,28 +130,38 @@ else
 fi
 module -t list | sort | tr '\n' ' '
 
-    ## get rid of that PACKAGEROOT
-    make default_install JCOUNT=20 \
-	HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
+HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
 	PACKAGEVERSION=%{pkg_version} \
 	PACKAGEROOT=/tmp \
     BUILDDIRROOT=/tmp \
 	SRCPATH=${SRCPATH} \
 	INSTALLPATH=%{INSTALL_DIR} \
-	MODULEDIRSET=$RPM_BUILD_ROOT/%{MODULE_DIR}
+	MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
+mpm.py -c Configuration.i32 -t -j 20 install
 
-    popd
+HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
+	PACKAGEVERSION=%{pkg_version} \
+	PACKAGEROOT=/tmp \
+    BUILDDIRROOT=/tmp \
+	SRCPATH=${SRCPATH} \
+	INSTALLPATH=%{INSTALL_DIR} \
+	MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
+mpm.py -c Configuration.i64 -t -j 20 install
 
-    ################ end of new stuff
+popd
 
-    cp -r %{INSTALL_DIR}/* $RPM_BUILD_ROOT/%{INSTALL_DIR}/
-    ## cp -r doc src test $RPM_BUILD_ROOT/%{INSTALL_DIR}/
+################ end of new stuff
 
-  rm -rf /tmp/build-${pkg_version}*
+chmod -R g+rX,o+rX %{INSTALL_DIR}
+cp -r %{INSTALL_DIR}/* $RPM_BUILD_ROOT/%{INSTALL_DIR}/
+## cp -r doc src test $RPM_BUILD_ROOT/%{INSTALL_DIR}/
+
+rm -rf /tmp/build-${pkg_version}*
 
 umount %{INSTALL_DIR}
 
-%{SPEC_DIR}/checkModuleSyntax $RPM_BUILD_ROOT/%{MODULE_DIR}/%{version}.lua 
+%{SPEC_DIR}/checkModuleSyntax $RPM_BUILD_ROOT/%{MODULE_DIR}/%{version}-i32.lua 
+%{SPEC_DIR}/checkModuleSyntax $RPM_BUILD_ROOT/%{MODULE_DIR}/%{version}-i64.lua 
 
 %files %{PACKAGE}-cpu
   %defattr(-,root,install,-)
@@ -165,6 +175,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Fri Dec 04 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 6: 4.10 with mpm
 * Sun Apr 13 2025 eijkhout <eijkhout@tacc.utexas.edu>
 - release 5: 4.8
 * Tue Nov 26 2024 eijkhout <eijkhout@tacc.utexas.edu>

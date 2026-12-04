@@ -7,7 +7,7 @@ Summary: Hypre install
 # Create some macros (spec file variables)
 %define major_version 3
 %define minor_version 2
-%define micro_version 0
+%define micro_version 1
 
 %define pkg_version %{major_version}.%{minor_version}.%{micro_version}
 
@@ -31,7 +31,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 4
+Release: 5
 License: GPL
 Vendor: https://github.com/hypre-space/hypre
 #Source1: hypre-setup.sh
@@ -136,14 +136,16 @@ export PYTHONPATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration:${
 
 pushd ${VICTOR}/makefiles/%{pkg_base_name}
 
-HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
-	PACKAGEVERSION=%{pkg_version} \
-	PACKAGEROOT=/tmp \
-    BUILDDIRROOT=/tmp \
-	SRCPATH=${SRCPATH} \
-	INSTALLPATH=%{INSTALL_DIR} \
-	MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
-mpm.py -t -j 20 -c Configuration.i32 install
+for c in i32 i64 ; do
+    HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
+       PACKAGEVERSION=%{pkg_version} \
+       PACKAGEROOT=/tmp \
+       BUILDDIRROOT=/tmp \
+       SRCPATH=${SRCPATH} \
+       INSTALLPATH=%{INSTALL_DIR} \
+       MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
+    mpm.py -t -j 20 -c Configuration.$c install
+done
 
 popd
 
@@ -171,6 +173,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Fri Dec 04 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 5: directory organization
 * Tue Sep 15 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 4: defattr root,install, 3.2.0, mpm
 * Sat Nov 23 2024 eijkhout <eijkhout@tacc.utexas.edu>

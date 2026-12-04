@@ -113,7 +113,7 @@ highfive-par 3.3.0 3
 hmmer 3.4 1
 
 # installs 32 & 64 bit versions
-hypre 3.2.0 4
+hypre 3.2.1 5
 # 2.31.0 3
 
 jsonc 0.18 3

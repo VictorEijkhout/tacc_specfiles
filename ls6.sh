@@ -20,6 +20,8 @@ for s in *.spec ; do
 	> ls6_specfiles/$s
 done
 
+# there is a gcc 15.2 but it has not impi
+# gcc 16 is uninstallable
 cat install.sh \
     | sed -e 's/frontera/ls6/' -e 's/COMPILERS/i19,j19_0 i241,j21_12 i253,j21_17 i261,j21_18 g112,j19_0 g132,j21_12/' \
     > ls6_specfiles/install.sh

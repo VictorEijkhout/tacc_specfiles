@@ -218,7 +218,7 @@ rm -rf $RPM_BUILD_ROOT
 - release 11: 5.3.0
 * Thu Aug 20 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 10: 5.2.1
-* Mon Jun 17 2025 eijkhout <eijkhout@tacc.utexas.edu>
+* Mon Jun 16 2025 eijkhout <eijkhout@tacc.utexas.edu>
 - release 8: s3 conflict
 * Thu Jun 12 2025 eijkhout <eijkhout@tacc.utexas.edu>
 - release 7: split off omp, more env variables.

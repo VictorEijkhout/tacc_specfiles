@@ -10,7 +10,7 @@ Summary: Scotch install
 # Create some macros (spec file variables)
 %define major_version 7
 %define minor_version 0
-%define micro_version 7
+%define micro_version 12
 
 %define pkg_version %{major_version}.%{minor_version}.%{micro_version}
 
@@ -34,9 +34,9 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 2%{?dist}
+Release: 3
 License: GPL
-Vendor: https://portal.hdfgroup.org
+Vendor: https://gitlab.inria.fr/scotch/scotch
 #Source1: scotch-setup.sh
 Group: Development/Numerical-Libraries
 Packager: TACC -- eijkhout@tacc.utexas.edu
@@ -117,19 +117,26 @@ export VICTOR=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration
 export VICTOR=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration
 export MAKEINCLUDES=${VICTOR}/make-support-files
 
-pushd ${VICTOR}/makefiles/scotch
-
 module --latest load cmake
 
-## get rid of that PACKAGEROOT
-make par32 par64 JCOUNT=20 \
+##
+## MrPackMod
+##
+export PATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration/MrPackMod:${PATH}
+export PYTHONPATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration:${PYTHONPATH}
+
+pushd ${VICTOR}/makefiles/scotch
+
+for i in 32 64 ; do
     HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
     PACKAGEVERSION=%{pkg_version} \
     PACKAGEROOT=/tmp \
     BUILDDIRROOT=/tmp \
     SRCPATH=${SRCPATH} \
     INSTALLPATH=%{INSTALL_DIR} \
-    MODULEDIRSET=$RPM_BUILD_ROOT/%{MODULE_DIR}
+    MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
+        INTSIZE=$i mpm.py -j 20 install
+done
 
 popd
 
@@ -156,6 +163,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Fri Dec 11 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 3: mpm
 * Thu Mar 20 2025 eijkhout <eijkhout@tacc.utexas.edu>
 - release 2: 32/64 bit
 * Fri Feb 28 2025 eijkhout <eijkhout@tacc.utexas.edu>

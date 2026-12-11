@@ -135,7 +135,7 @@ for i in 32 64 ; do
     SRCPATH=${SRCPATH} \
     INSTALLPATH=%{INSTALL_DIR} \
     MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
-        INTSIZE=$i mpm.py -j 20 install
+        INTSIZE=$i mpm.py -c Configuration.mpi -j 20 install
 done
 
 popd

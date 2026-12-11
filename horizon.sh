@@ -1,6 +1,10 @@
 #!/bin/bash
 
 mkdir -p horizon_specfiles
+##
+## Customize based specfile (based on frontera)
+## to a machine-specific specfile
+##
 for s in *.spec ; do
     cat $s \
 	| sed \
@@ -20,6 +24,21 @@ for s in *.spec ; do
 	> horizon_specfiles/$s
 done
 
+##
+## Declare known compiler/mpi/cuda versions
+## Example g11,j21_5,k128 = gcc/11, intel/21.5, cuda/12.8
+##
+## Compiler names:
+## g : gcc
+## i : intel
+## n : nvidia
+## MPI names:
+## j : intel mpi
+## o : openmpi
+##
+## For the numerical designations, see the
+## compiler-defines.inc and mpi-defines.inc files on each system
+##
 cat install.sh \
     | sed -e 's/frontera/horizon/' \
 	  -e 's/COMPILERS/g161,o5_0_10 n265,o5_0_10/' \

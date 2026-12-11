@@ -1,6 +1,10 @@
 #!/bin/bash
 
 mkdir -p vista_specfiles
+##
+## Customize based specfile (based on frontera)
+## to a machine-specific specfile
+##
 for s in *.spec ; do
     cat $s \
 	| sed \
@@ -17,6 +21,21 @@ for s in *.spec ; do
 	> vista_specfiles/$s
 done
 
+##
+## Declare known compiler/mpi/cuda versions
+## Example g11,j21_5,k128 = gcc/11, intel/21.5, cuda/12.8
+##
+## Compiler names:
+## g : gcc
+## i : intel
+## n : nvidia
+## MPI names:
+## j : intel mpi
+## o : openmpi
+##
+## For the numerical designations, see the
+## compiler-defines.inc and mpi-defines.inc files on each system
+##
 cat install.sh \
     | sed -e 's/frontera/vista/' \
 	  -e 's/COMPILERS/n269,o5_11,k133 n255,o5_08,k128 n269,o5_011,k128 g142,o5_07,k126 g151,o5_09,k128/' \

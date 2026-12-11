@@ -1,6 +1,10 @@
 #!/bin/bash
 
 mkdir -p stampede3_specfiles
+##
+## Customize based specfile (based on frontera)
+## to a machine-specific specfile
+##
 for s in *.spec ; do
     cat $s \
 	| sed \
@@ -19,6 +23,21 @@ for s in *.spec ; do
 	> stampede3_specfiles/$s
 done
 
+##
+## Declare known compiler/mpi/cuda versions
+## Example g11,j21_5,k128 = gcc/11, intel/21.5, cuda/12.8
+##
+## Compiler names:
+## g : gcc
+## i : intel
+## n : nvidia
+## MPI names:
+## j : intel mpi
+## o : openmpi
+##
+## For the numerical designations, see the
+## compiler-defines.inc and mpi-defines.inc files on each system
+##
 cat install.sh \
     | sed -e 's/frontera/stampede3/' \
 	  -e 's/COMPILERS/i240,j21_11 i251,j21_15 i260,j21_18 g132,j21_9 g151,j21_15 g161,j21_18 n253,o5_07 n261,o5_09/' \

@@ -1,6 +1,10 @@
 #!/bin/bash
 
 mkdir -p frontera_specfiles
+##
+## Customize based specfile (based on frontera)
+## to a machine-specific specfile
+##
 for s in *.spec ; do
     cat $s \
         | sed \
@@ -16,6 +20,21 @@ for s in *.spec ; do
 > frontera_specfiles/$s
 done
 
+##
+## Declare known compiler/mpi/cuda versions
+## Example g11,j21_5,k128 = gcc/11, intel/21.5, cuda/12.8
+##
+## Compiler names:
+## g : gcc
+## i : intel
+## n : nvidia
+## MPI names:
+## j : intel mpi
+## o : openmpi
+##
+## For the numerical designations, see the
+## compiler-defines.inc and mpi-defines.inc files on each system
+##
 cat install.sh \
     | sed -e 's/COMPILERS/i191,j19_9 i231,j21_9 g91,j19_9 g132,j21_9/' \
     > frontera_specfiles/install.sh

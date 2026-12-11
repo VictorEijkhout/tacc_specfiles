@@ -1,6 +1,10 @@
 #!/bin/bash
 
 mkdir -p ls6_specfiles
+##
+## Customize based specfile (based on frontera)
+## to a machine-specific specfile
+##
 for s in *.spec ; do
     ## restore CUDAFLAG -c
     cat $s \
@@ -20,6 +24,22 @@ for s in *.spec ; do
 	> ls6_specfiles/$s
 done
 
+##
+## Declare known compiler/mpi/cuda versions
+## Example g11,j21_5,k128 = gcc/11, intel/21.5, cuda/12.8
+##
+## Compiler names:
+## g : gcc
+## i : intel
+## n : nvidia
+## MPI names:
+## j : intel mpi
+## o : openmpi
+##
+## For the numerical designations, see the
+## compiler-defines.inc and mpi-defines.inc files on each system
+##
+## NOTE
 # there is a gcc 15.2 but it has not impi
 # gcc 16 is uninstallable
 cat install.sh \

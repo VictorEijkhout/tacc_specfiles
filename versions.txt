@@ -178,10 +178,10 @@ openblas 0.3.29 1
 octopus 16.4 3
 p4est 2.8.7 6
 
-# petsc 3.23.6 24
 petsc 3.25 28
 # old version for nv fortran
 petsc322 3.22.5 25
+# ??? petsc 3.23.6 24
 
 parmetis 4.0.3 4
 pcre2 10.48 4

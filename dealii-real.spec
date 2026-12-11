@@ -17,7 +17,7 @@ Summary: Dealii install
 ## petsc handling
 ##
 %define use_petsc 1
-%define dealiipetscversion 3.24
+%define dealiipetscversion 3.25
 ## as of petsc 3.15 slepc is rolled into petsc
 %define explicit_slepc 0
 

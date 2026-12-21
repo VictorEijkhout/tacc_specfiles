@@ -26,7 +26,8 @@ Summary: Adios2 install
 ########################################
 
 ############ Do Not Change #############
-Name:      %{pkg_name}
+# name extension only shows up in the rpm name
+Name:      %{pkg_name}-cpu
 Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################

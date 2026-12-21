@@ -147,6 +147,7 @@ HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
        SRCPATH=${SRCPATH} \
        INSTALLPATH=%{INSTALL_DIR} \
        MODULEDIR=$RPM_BUILD_ROOT/%{MODULE_DIR} \
+       SCRIPTSDIREXTRA=%{comp_fam_ver}-%{mpi_fam_ver} \
 mpm.py -c Configuration.cuda -t -j 20 install
 
 popd

@@ -161,7 +161,7 @@ rm -rf /tmp/build-${pkg_version}*
 
 umount %{INSTALL_DIR}
 
-%{SPEC_DIR}/checkModuleSyntax $RPM_BUILD_ROOT/%{MODULE_DIR}/%{version}.lua 
+%{SPEC_DIR}/checkModuleSyntax $RPM_BUILD_ROOT/%{MODULE_DIR}/%{version}-cuda.lua
 
 %files %{PACKAGE}
   %defattr(-,root,install,-)

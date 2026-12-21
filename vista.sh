@@ -38,7 +38,7 @@ done
 ##
 cat install.sh \
     | sed -e 's/frontera/vista/' \
-	  -e 's/COMPILERS/n269,o5_11,k133 n255,o5_08,k128 n269,o5_011,k128 g142,o5_07,k126 g151,o5_011,k133/' \
+	  -e 's/COMPILERS/n255,o5_08,k128 n269,o5_011,k128 g142,o5_07,k126 g151,o5_011,k133/' \
 	  -e 's/x86_64/aarch64/' \
     > vista_specfiles/install.sh
 

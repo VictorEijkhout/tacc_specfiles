@@ -88,7 +88,6 @@ Forest support library
 module purge
 %include compiler-load.inc
 %include mpi-load.inc
-%include cuda-load.inc
 
 export ADIOS2_DIR=`pwd`
 

@@ -6,8 +6,8 @@ Summary: Entity install
 
 # Create some macros (spec file variables)
 %define major_version 1
-%define minor_version 4
-%define micro_version 5
+%define minor_version 5
+%define micro_version 8
 
 %define pkg_version %{major_version}.%{minor_version}.%{micro_version}
 
@@ -31,7 +31,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 3
+Release: 4
 License: GPL
 Vendor: https://github.com/ornladios/ENTITY
 Group: Development/Numerical-Libraries
@@ -172,10 +172,11 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Tue Dec 22 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 4: 1.5.8
 * Tue Sep 15 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 3: defattr root,install
 * Tue Sep 01 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 2: defattr root,install
 * Mon Jul 27 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 1 : first release 
-

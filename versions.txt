@@ -186,7 +186,7 @@ petsc322 3.22.5 25
 # ??? petsc 3.23.6 24
 
 parmetis 4.0.3 4
-pcre2 10.48 4
+pcre2 10.50 5
 pgplot 5.2 1
 plumed 2.9.3 1
 

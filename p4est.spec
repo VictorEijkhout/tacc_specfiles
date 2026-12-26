@@ -9,7 +9,7 @@ Summary: P4est install
 # Create some macros (spec file variables)
 %define major_version 2
 %define minor_version 8
-%define micro_version 7
+%define micro_version 8
 %define pkg_version %{major_version}.%{minor_version}.%{micro_version}
 
 %include rpm-dir.inc
@@ -32,7 +32,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 6
+Release: 7
 License: GPL
 Vendor: https://github.com/cburstedde/p4est
 #Source1: p4est-setup.sh
@@ -159,6 +159,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Sat Dec 26 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 7: 2.8.8
 * Wed Jan 07 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 6: add cmake prefix
 * Mon May 12 2025 eijkhout <eijkhout@tacc.utexas.edu>

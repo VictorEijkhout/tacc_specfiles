@@ -178,7 +178,7 @@ ninja 1.13.1 2
 
 openblas 0.3.29 1
 octopus 16.4 3
-p4est 2.8.7 6
+p4est 2.8.8 7
 
 petsc 3.25 28
 # old version for nv fortran

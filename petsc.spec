@@ -6,7 +6,7 @@ Summary: Petsc install
 
 # Create some macros (spec file variables)
 %define major_version 3
-%define minor_version 25
+%define minor_version 26
 #define micro_version 3
 
 %define pkg_version %{major_version}.%{minor_version}
@@ -32,7 +32,7 @@ Version:   %{pkg_version}
 BuildRoot: /var/tmp/%{pkg_name}-%{pkg_version}-buildroot
 ########################################
 
-Release: 28
+Release: 29
 License: GPL
 Vendor: https://portal.hdfgroup.org
 #Source1: petsc-setup.sh
@@ -190,6 +190,8 @@ umount %{INSTALL_DIR}
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Sun Dec 27 2026 eijkhout <eijkhout@tacc.utexas.edu>
+- release 29: 3.26
 * Tue Sep 01 2026 eijkhout <eijkhout@tacc.utexas.edu>
 - release 28: defattr root,install
 * Fri Jul 03 2026 eijkhout <eijkhout@tacc.utexas.edu>

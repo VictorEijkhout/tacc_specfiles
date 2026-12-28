@@ -156,7 +156,7 @@ export PYTHONPATH=/admin/build/admin/rpms/frontera/SPECS/RPMtheNextGeneration:${
 
 pushd ${VICTOR}/makefiles/%{pkg_base_name}
 
-module load gcc/GCCMIN
+module load gcc
 module -t list | sort | tr '\n' ' '
 
 HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \

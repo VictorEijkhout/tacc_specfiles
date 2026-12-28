@@ -154,6 +154,7 @@ mpm.py -t -j 20 -c Configuration.mpi install
 
 popd
 
+if [ "${TACC_FAMILY_COMPILER}" != "nvidia" ] ; then
 ##
 ## now install the Fortran version
 ## assuming that we simply did "make_download netcdff"
@@ -176,6 +177,7 @@ HOMEDIR=/admin/build/admin/rpms/frontera/SOURCES \
 mpm.py -t -j 20 -c Configuration.mpi configure build 
 
 popd
+fi # end of conditional fortran install
 
 ################ end of new stuff
 
